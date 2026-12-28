@@ -6,15 +6,15 @@
 
 Define your MCP servers, memory, skills, and marketplace plugins once in
 `~/.agentsync/`. Run `agentsync apply`. They land — correctly translated — in
-**32 agents**: ten deep adapters (Claude Code, OpenCode, Codex CLI, Cursor,
-Gemini CLI, Continue, Windsurf, Roo Code, Cline, Grok Build) plus a breadth tier of 22 more
-(amp, goose, qwen, warp, zed, kiro, junie, factory, copilot, crush, …).
+**31 agents**: eleven deep adapters (Claude Code, OpenCode, Codex CLI, Cursor,
+Gemini CLI, Continue, Windsurf, Roo Code, Cline, Grok Build, GitHub Copilot) plus a breadth tier of 20 more
+(amp, goose, qwen, warp, zed, kiro, junie, factory, crush, …).
 
 [Quickstart](#quickstart) · [Install](#install) · **[Docs site → agentsync.cc](https://agentsync.cc)** · [User guide](docs/user-guide.md) · [Known limits](#known-limits)
 
 </div>
 
-> **Status: beta (v0.1.0).** Ships 32 agents — ten deep adapters (Claude, OpenCode, Codex, Cursor, Gemini, Continue, Windsurf, Roo, Cline, Grok Build) + a 22-agent breadth tier — end-to-end.
+> **Status: beta (v0.1.0).** Ships 31 agents — eleven deep adapters (Claude, OpenCode, Codex, Cursor, Gemini, Continue, Windsurf, Roo, Cline, Grok Build) + a 20-agent breadth tier — end-to-end.
 > The tool is functional and tested under `just test-release`; the canonical
 > layout, CLI surface, and state schema are stabilizing toward `1.0.0` and may
 > still change. A few documented trade-offs remain (see [Known limits](#known-limits)).
@@ -92,13 +92,13 @@ The ten **deep adapters** (rich, agent-specific, often bidirectional):
 | **Cline** | ✓ adapter | MCP (`~/.cline/mcp.json` CLI, user scope), memory (◐, `.clinerules/`) + slash commands (◐, `.clinerules/workflows/`) at project scope. No skills/subagents/hooks/LSP concept. |
 | **Grok Build** | ✓ adapter | MCP (◐, TOML), instructions, complete skills, commands (◐), and command hooks (◐) at user and project scopes. [Supported paths and limits](docs/grok.md). Subagent/LSP projection and plugin import deferred. |
 
-Plus a **breadth tier** of 22 more via one data-driven generic adapter — **memory**
-for all, **MCP** where the agent reads a JSON server-map (15 of 22), **Agent
-Skills** where the agent natively scans a `SKILL.md` directory (18 of 22), and
+Plus a **breadth tier** of 20 more via one data-driven generic adapter — **memory**
+for all, **MCP** where the agent reads a JSON server-map (13 of 20), **Agent
+Skills** where the agent natively scans a `SKILL.md` directory (16 of 20), and
 command hooks for Factory only: `amp`,
 `goose`, `qwen`, `warp`, `jules`, `junie`, `openhands`, `amazonq`, `zed`,
 `kilocode`, `kiro`, `trae`, `jetbrains`, `firebase`, `antigravity`, `augmentcode`,
-`copilot`, `copilot-cli`, `crush`, `factory`, `pi`, `mistral`. Each is a *verified*
+`crush`, `factory`, `pi`, `mistral`. Each is a *verified*
 spec (paths cross-referenced against upstream docs + prior art), flowing through the
 same drift/secrets/capture pipeline as the deep adapters. See the
 [capability matrix → Breadth tier](docs/capability-matrix.md#breadth-tier).
@@ -233,7 +233,8 @@ If you lose your age private key, you lose access to all encrypted secrets. Reco
 | Env var | Purpose |
 | --- | --- |
 | `AGENTSYNC_HOME` | Override `~/.agentsync/` location (absolute path). |
-| `AGENTSYNC_TARGET_ROOT` | Redirect `$HOME` for testing (used by the hermetic test container). A sandbox: every path agentsync resolves — the canonical source included — lands under it, and `AGENTSYNC_HOME` / `GROK_HOME` are ignored while it is set. |
+| `AGENTSYNC_TARGET_ROOT` | Redirect `$HOME` for testing (used by the hermetic test container). A sandbox: every path agentsync resolves — the canonical source included — lands under it, and `AGENTSYNC_HOME`, `GROK_HOME`, and `COPILOT_HOME` are ignored while it is set. |
+| `COPILOT_HOME` | Copilot's native user config directory (absolute path). Defaults to `~/.copilot`; ignored under `AGENTSYNC_TARGET_ROOT`. |
 | `GROK_HOME` | Grok Build's own home override, honoured at user scope (absolute path; see [Grok support](docs/grok.md)). `/` and your home directory are refused. |
 | `AGENTSYNC_ALLOW_SYMLINK_DEST=1` | Write through symlinked destinations, and compare through them when reading (chezmoi-managed files). Needed by `apply` and by `status`/`diff`/`reconcile`/`explain`. |
 | `AGENTSYNC_ALLOW_INSECURE_URLS=1` | Accept http:// and git:// plugin / marketplace sources. |
@@ -249,7 +250,7 @@ If you lose your age private key, you lose access to all encrypted secrets. Reco
 | `AGENTSYNC_TEST_IN_CONTAINER=1` | Bypass the host test guard (use only with `go test -run` for a single case). |
 
 This table is complete for everything agentsync gives its own meaning to: every
-`AGENTSYNC_*` override, `GROK_HOME`, and the standard variables it honours
+ `AGENTSYNC_*` override, `GROK_HOME`, `COPILOT_HOME`, and the standard variables it honours
 specially (`NO_COLOR`, `EDITOR`). Standard process-environment conventions that
 Go and its libraries honour behave as they do for any program and are not
 listed — `HOME`, `PATH`, `TMPDIR` (`TMP`/`TEMP` on Windows; where scratch files

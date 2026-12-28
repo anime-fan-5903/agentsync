@@ -13,7 +13,7 @@ import (
 // collide with one (that would double-register / shadow the richer adapter).
 var deepAdapterNames = map[string]bool{
 	"claude": true, "opencode": true, "codex": true, "cursor": true,
-	"gemini": true, "continue": true, "windsurf": true, "roo": true, "cline": true,
+	"gemini": true, "continue": true, "windsurf": true, "roo": true, "cline": true, "copilot": true,
 }
 
 // TestSpecsTable is the reflective guard over the breadth-tier table: every entry
@@ -77,14 +77,14 @@ func TestSpecsTable(t *testing.T) {
 			t.Errorf("spec %q SSEURLKey requires a distinct RemoteURLKey", s.Name)
 		}
 	}
-	// The breadth tier is exactly the documented 22 agents; the count is
+	// The breadth tier is exactly the documented 20 agents; the count is
 	// asserted across README/docs/comparison, so a row added or dropped here
 	// must update those in the same commit (this failure is the reminder).
-	if got := len(generic.Specs()); got != 22 {
-		t.Fatalf("breadth tier has %d specs, docs say 22 — update the docs and this pin together", got)
+	if got := len(generic.Specs()); got != 20 {
+		t.Fatalf("breadth tier has %d specs, docs say 20 — update the docs and this pin together", got)
 	}
 	// Skills coverage is also documented (capability matrix, README, user-guide):
-	// 18 of the 22 verified to natively scan an Agent-Skills directory. The other
+	// 16 of the 20 verified to natively scan an Agent-Skills directory. The other
 	// four (jules/openhands/amazonq/firebase) deliberately have no Skills target.
 	skillsCount := 0
 	for _, s := range generic.Specs() {
@@ -92,7 +92,7 @@ func TestSpecsTable(t *testing.T) {
 			skillsCount++
 		}
 	}
-	if skillsCount != 18 {
-		t.Fatalf("breadth tier has %d skills-capable specs, docs say 18 — update the docs and this pin together", skillsCount)
+	if skillsCount != 16 {
+		t.Fatalf("breadth tier has %d skills-capable specs, docs say 16 — update the docs and this pin together", skillsCount)
 	}
 }

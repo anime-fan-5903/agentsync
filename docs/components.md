@@ -13,7 +13,7 @@ internal/
 ├── secrets/          # ${secret:}/${env:} resolve · re-reference · mask
 ├── project/          # .agentsync/ tree overlay discovery + merge
 ├── adapter/          # the per-agent Adapter interface + registry
-│   ├── claude/ opencode/ codex/       # 10 deep adapters (agent-specific,
+│   ├── claude/ opencode/ codex/       # 11 deep adapters (agent-specific,
 │   ├── cursor/ gemini/ continuedev/   # often bidirectional; claude is
 │   ├── grok/ windsurf/ roo/ cline/          # the reference implementation)
 │   ├── generic/                       # data-driven breadth tier (22 agents, specs.go)

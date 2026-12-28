@@ -63,6 +63,9 @@ func Load(path string) (*Targets, error) {
 	if t.Plugins == nil {
 		t.Plugins = map[string]PluginEntry{}
 	}
+	if err := migrateCopilotOwners(t); err != nil {
+		return nil, fmt.Errorf("migrate %s: %w", path, err)
+	}
 	return t, nil
 }
 

@@ -9,6 +9,8 @@ source layout, CLI surface, and state schema are stabilizing but may still chang
 
 ## [Unreleased]
 
+- Use one `copilot` adapter for GitHub Copilot CLI and VS Code, including native user MCP and instructions. The retired `copilot-cli` config/filter name and recorded destination ownership are carried forward. Existing editor project projections remain; native shared `.mcp.json` is not written by Copilot.
+
 ### Added
 
 - **Factory Droid hooks.** `apply` writes command hooks to `~/.factory/hooks.json`

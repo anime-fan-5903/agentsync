@@ -8,6 +8,7 @@ import (
 	"github.com/spxrogers/agentsync/internal/adapter/cline"
 	"github.com/spxrogers/agentsync/internal/adapter/codex"
 	"github.com/spxrogers/agentsync/internal/adapter/continuedev"
+	"github.com/spxrogers/agentsync/internal/adapter/copilot"
 	"github.com/spxrogers/agentsync/internal/adapter/cursor"
 	"github.com/spxrogers/agentsync/internal/adapter/gemini"
 	"github.com/spxrogers/agentsync/internal/adapter/generic"
@@ -52,6 +53,7 @@ var registryFactory = func() *adapter.Registry {
 	// AGENTSYNC_TARGET_ROOT, so a redirected run can never escape to the real
 	// GROK_HOME (issue #270).
 	mustRegister(grok.New(grok.Options{TargetRoot: home, GrokHome: paths.AgentHomeOverride(env, "GROK_HOME")}))
+	mustRegister(copilot.New(copilot.Options{TargetRoot: home, CopilotHome: paths.AgentHomeOverride(env, "COPILOT_HOME")}))
 	// Breadth tier: one generic adapter per verified Spec (memory + optional MCP).
 	for _, spec := range generic.Specs() {
 		mustRegister(generic.Register(spec, generic.Options{TargetRoot: home}))

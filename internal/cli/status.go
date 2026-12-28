@@ -243,7 +243,7 @@ func resolveAgentFilter(want []string, enabled map[string]bool) ([]string, error
 	var out []string
 	seen := map[string]bool{}
 	for _, a := range want {
-		a = strings.TrimSpace(a)
+		a = copilotAgentName(strings.TrimSpace(a))
 		if a == "" || seen[a] {
 			continue
 		}

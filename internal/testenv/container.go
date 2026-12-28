@@ -31,7 +31,7 @@ const EnvVar = "AGENTSYNC_TEST_IN_CONTAINER"
 // honouring a new such variable, add it here: the scrub, the source-scan guard,
 // and the configured-environment CI leg (TestConfiguredEnvLegCoversAmbientVars)
 // all key off this list.
-var agentHomeVars = []string{"GROK_HOME"}
+var agentHomeVars = []string{"GROK_HOME", "COPILOT_HOME"}
 
 // conventionVars are universal-convention variables production code reads
 // raw, legitimately, and that can still move a test's result:

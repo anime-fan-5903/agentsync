@@ -792,7 +792,6 @@ func TestSkills_SpecPathsPinned(t *testing.T) {
 		"warp":        {".agents/skills", ".agents/skills"},
 		"pi":          {".agents/skills", ".agents/skills"},
 		"augmentcode": {".agents/skills", ".agents/skills"},
-		"copilot-cli": {".agents/skills", ".agents/skills"},
 		"amp":         {".config/agents/skills", ".agents/skills"},
 		"crush":       {".config/crush/skills", ".agents/skills"},
 		"kilocode":    {".kilo/skills", ".agents/skills"},
@@ -806,7 +805,6 @@ func TestSkills_SpecPathsPinned(t *testing.T) {
 		"junie":   {".junie/skills", ".junie/skills"},
 		"kiro":    {".kiro/skills", ".kiro/skills"},
 		"factory": {".agents/skills", ".agents/skills"},
-		"copilot": {".copilot/skills", ".github/skills"},
 		// deliberately skills-less (verified: no native SKILL.md scan)
 		"jules":     {"", ""},
 		"openhands": {"", ""},

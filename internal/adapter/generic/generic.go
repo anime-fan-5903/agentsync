@@ -252,7 +252,7 @@ func agentTargeted(name string, agents []string) bool {
 		return true
 	}
 	for _, a := range agents {
-		if a == "*" || a == name {
+		if a == "*" || a == name || (name == "copilot" && a == "copilot-cli") {
 			return true
 		}
 	}

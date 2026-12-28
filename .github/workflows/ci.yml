@@ -55,6 +55,7 @@ jobs:
         env:
           AGENTSYNC_HOME: /tmp/agentsync-ambient/agentsync-home
           GROK_HOME: /tmp/agentsync-ambient/grok-home
+          COPILOT_HOME: /tmp/agentsync-ambient/copilot-home
           NO_COLOR: "1"
           EDITOR: /usr/bin/false
 

@@ -27,8 +27,6 @@ func TestVersionRoots_AllSpecs(t *testing.T) {
 		"pi":          {".pi/agent", ".agents/skills"},
 		"zed":         {".config/zed", ".agents/skills"},
 		"firebase":    {},
-		"copilot":     {".copilot"},
-		"copilot-cli": {".copilot", ".agents/skills"},
 		"crush":       {".config/crush"},
 		"amp":         {".config/amp", ".config/agents"},
 		"antigravity": {".gemini/config"},

@@ -144,6 +144,16 @@ func loadConfig(fs afero.Fs, home string, cfg *Config) error {
 	if err := decodeStrictTOML(p, data, cfg); err != nil {
 		return err
 	}
+	if legacy, ok := cfg.Agents["copilot-cli"]; ok {
+		if current, exists := cfg.Agents["copilot"]; exists {
+			if current.Enabled != legacy.Enabled {
+				return fmt.Errorf("parse %s: copilot and copilot-cli disagree on enabled; keep one copilot entry", p)
+			}
+		} else {
+			cfg.Agents["copilot"] = legacy
+		}
+		delete(cfg.Agents, "copilot-cli")
+	}
 	// Validate enumerated values the strict decoder can't catch: it rejects
 	// unknown KEYS but accepts any VALUE, so a typo'd git-backup mode
 	// (mode = "On"/"yes"/"true") would otherwise slip through and silently

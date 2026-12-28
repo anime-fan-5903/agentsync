@@ -126,6 +126,7 @@ if [[ "${AGENTSYNC_TEST_CONFIGURED_ENV:-}" == "1" ]]; then
         -e "AGENTSYNC_TEST_CONFIGURED_ENV=1"
         -e "AGENTSYNC_HOME=/tmp/agentsync-ambient/agentsync-home"
         -e "GROK_HOME=/tmp/agentsync-ambient/grok-home"
+        -e "COPILOT_HOME=/tmp/agentsync-ambient/copilot-home"
         -e "NO_COLOR=1"
         -e "EDITOR=/usr/bin/false"
     )

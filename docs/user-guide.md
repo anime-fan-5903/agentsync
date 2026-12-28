@@ -5,10 +5,10 @@
 **One source of truth for every AI coding agent on your machine.**
 
 Define your MCP servers, memory, skills, and marketplace plugins *once*.
-Run `agentsync apply`. Watch them land — correctly translated — across **32
-agents**: ten deep adapters (Claude Code, OpenCode, Codex CLI, Cursor, Gemini CLI,
-Continue, Windsurf, Roo Code, Cline, Grok Build) plus a 22-agent breadth tier (amp, goose,
-qwen, warp, zed, kiro, junie, factory, copilot, crush, …).
+Run `agentsync apply`. Watch them land — correctly translated — across **31
+agents**: eleven deep adapters (Claude Code, OpenCode, Codex CLI, Cursor, Gemini CLI,
+Continue, Windsurf, Roo Code, Cline, Grok Build, GitHub Copilot) plus a 20-agent breadth tier (amp, goose,
+qwen, warp, zed, kiro, junie, factory, crush, …).
 
 [Why agentsync](#why-agentsync) · [Install](#install) · [Your first sync](#your-first-sync-5-minutes) · [Already have configs?](#already-have-configs) · [The daily loop](#the-daily-loop) · [Building your config](#building-your-config) · [Command reference](#command-reference)
 
@@ -413,8 +413,8 @@ there (see [Project-local config](#project-local-config)). At project scope,
 `--purge` cleans up that agent's rendered files across every scope and project
 (the historical behavior).
 
-> All ten deep adapters (`claude`, `opencode`, `codex`, `cursor`, `gemini`,
-> `continue`, `windsurf`, `roo`, `cline`, `grok`) plus 22 breadth-tier agents work with
+> All eleven deep adapters (`claude`, `opencode`, `codex`, `cursor`, `gemini`,
+> `continue`, `windsurf`, `roo`, `cline`, `grok`, `copilot`) plus 20 breadth-tier agents work with
 > `agent add` — run `agentsync agent list --all` for the full set, or see the
 > [capability matrix](capability-matrix.md).
 
@@ -987,8 +987,8 @@ Claude, OpenCode, Codex, Cursor, Gemini CLI, Continue, Windsurf, Roo Code, Cline
 
 (Some adapters are scope-asymmetric: Windsurf's and Cline's MCP is global-only and renders at user scope — Windsurf memory + commands render at both scopes, Cline's at project scope; Roo renders MCP at project scope only — VS Code agents keep global MCP in app-storage. See the [capability matrix](capability-matrix.md).)
 
-Beyond these ten deep adapters, a **breadth tier** of 22 more agents (amp, goose,
-qwen, warp, zed, kiro, junie, factory, copilot, crush, …) is supported via one
+Beyond these eleven deep adapters, a **breadth tier** of 20 more agents (amp, goose,
+qwen, warp, zed, kiro, junie, factory, crush, …) is supported via one
 data-driven generic adapter — memory for all, MCP where the agent reads a JSON
 server-map, Agent Skills (`SKILL.md` directories) where the agent natively scans
 a skills directory, and command hooks for Factory only. Run `agentsync agent list --all` to see them all; see the

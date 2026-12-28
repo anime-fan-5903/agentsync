@@ -30,7 +30,8 @@ nothing is dropped silently.
 | **Roo Code** | ✅ Adapter (some components projected) | MCP, memory, and slash commands — clean filesystem `.roo/` paths (rulesync and ruler converged on these). **MCP → `.roo/mcp.json`** (project-level, `mcpServers` with explicit `type: streamable-http`/`sse` for remote + `url`/`headers`; merge-by-server-name preserves foreign servers). Roo's *global* MCP lives in VS Code globalStorage (OS/editor-specific), which agentsync intentionally does **not** target — so user-scope MCP is reported as a skip. **Memory → `.roo/rules/agentsync.md`** (plain-markdown always-applied rule) and **commands → `.roo/commands/<name>.md`** (markdown + frontmatter — Roo keeps **both** `description` *and* `argument-hint`; only `allowed-tools` drops), both at **user and project scope** (`~/.roo/` + `<repo>/.roo/`). **Skills, hooks, and LSP** have no Roo concept, and Roo's "custom modes" are not per-file **subagents**, so all four are skipped. No `PluginIngester`; it still *receives* plugin-projected components on `apply`. |
 | **Cline** | ✅ Adapter (scope-asymmetric) | MCP, memory, and slash commands. **MCP → `~/.cline/mcp.json`** at **user scope** — the Cline CLI's clean config (`mcpServers`, transport inferred: stdio command/args/env, remote `url` + `headers`). Cline has no project MCP file, and its VS Code-extension MCP lives in OS/editor-specific globalStorage no config-sync tool writes, so project-scope MCP is reported as a skip. **Memory → `.clinerules/agentsync.md`** (plain markdown — Cline concatenates `.clinerules/`) and **commands → `.clinerules/workflows/<name>.md`** (plain markdown workflows invoked as `/<name>.md`; command frontmatter drops), both at **project scope** (Cline's global rules and workflows live in `~/Documents/Cline/`, a non-XDG app path agentsync deliberately does not target). **Skills, subagents, hooks, and LSP** have no Cline concept and are skipped. No `PluginIngester`; it still *receives* plugin-projected components on `apply`. |
 | **Grok Build** | ✅ Dedicated adapter | User/project instructions, skills with bundled files, legacy Markdown commands, TOML MCP, and JSON command hooks. Import captures the managed hook file only; unsupported handler fields are refused. See [Grok support](grok.md) for paths, trust requirements, verified upstream contracts, and limitations. |
-| **Breadth tier (22 agents)** | ✅ Generic adapter (memory + MCP + skills; Factory hooks) | A long tail of agents supported by one data-driven [generic adapter](#breadth-tier) — **memory** (rules file) for all, **MCP** where the agent reads a JSON server-map agentsync can express (15 of 22), and **Agent Skills** where the agent natively scans a `SKILL.md` directory (18 of 22). **Factory** is the one row with command hooks. Each is a *verified* spec, not a hand-written package; see the [Breadth tier](#breadth-tier) table for per-agent coverage. They flow through the normal apply/import pipeline (drift, secrets, capture), unlike a one-way rules dump. |
+| **GitHub Copilot** | Dedicated adapter | Native user MCP and instructions; legacy editor project MCP remains in .vscode/mcp.json. Shared root .mcp.json is untouched. Supports both existing skills layouts. Hooks, scoped instructions, and other native components are deferred. See [Copilot support](copilot.md). |
+| **Breadth tier (20 agents)** | ✅ Generic adapter (memory + MCP + skills; Factory hooks) | A long tail of agents supported by one data-driven [generic adapter](#breadth-tier) — **memory** (rules file) for all, **MCP** where the agent reads a JSON server-map agentsync can express (13 of 20), and **Agent Skills** where the agent natively scans a `SKILL.md` directory (16 of 20). **Factory** is the one row with command hooks. Each is a *verified* spec, not a hand-written package; see the [Breadth tier](#breadth-tier) table for per-agent coverage. They flow through the normal apply/import pipeline (drift, secrets, capture), unlike a one-way rules dump. |
 
 ## Plugin import/apply: the shared invariant
 
@@ -108,7 +109,7 @@ natively scans a `SKILL.md` directory; every other component is reported as a sk
 Breadth agents run through the same apply/import pipeline as the deep ones, so they
 get drift detection, secret resolution, and capture — not a one-way rules dump.
 
-**MCP coverage (15 of 22).** The MCP merge is **JSONC-tolerant** (hujson), so a
+**MCP coverage (13 of 20).** The MCP merge is **JSONC-tolerant** (hujson), so a
 commented settings file (Zed, Copilot's `.vscode/mcp.json`, Amp) is parsed and its
 foreign keys and values preserved rather than clobbered. The comments themselves
 are NOT preserved: the file is re-emitted as plain JSON on the first agentsync
@@ -123,8 +124,7 @@ inferred), stdio value (`stdio` / `local`), and remote URL key (`url` / `httpUrl
 IDE app-storage (JetBrains, AugmentCode), or cloud-dashboard (Jules) — where the
 generic engine refuses to invent a shape and reports a skip.
 
-**MCP transport normalization.** A **type-keyed** dialect (copilot, copilot-cli,
-factory, crush — those with a `type`/`transport` field) records `sse` explicitly,
+**MCP transport normalization.** A **type-keyed** dialect (Factory, Crush — those with a `type`/`transport` field) records `sse` explicitly,
 so an SSE server round-trips `sse → sse`. A **transport-keyless** dialect
 (antigravity, zed, warp, junie, kiro, amazonq, pi, amp — no transport field;
 transport is inferred from which url key is present) has nowhere to record it, so a
@@ -143,14 +143,10 @@ this tier, where five different top-level keys are in play and two of them
 
 **Detection.** Detect is informational only (it drives `doctor`'s per-agent line;
 it never gates apply), and most breadth agents are detected by a binary on `PATH`
-or a user-home config dir. Two are **not auto-detectable** and are only ever active
-when enabled explicitly: **copilot** (a VS Code extension with no `DetectBin` and no
-stable user-home marker — its config is per-project `.github/`/`.vscode/`), and
-**jetbrains** (its `.aiassistant/` is a *project*-relative rules dir, not a user-home
-install marker — JetBrains keeps its own state under `~/.config/JetBrains/…`). Trae
+or a user-home config dir. Only **JetBrains** lacks an auto-detection marker: its .aiassistant/ is project-relative. Trae
 *is* detected: `~/.trae` is Trae Desktop's user-home marker.
 
-**Skills coverage (18 of 22).** Agent Skills are the open
+**Skills coverage (16 of 20).** Agent Skills are the open
 [agentskills.io](https://agentskills.io) spec — a skill is a *directory* (`SKILL.md`
 frontmatter + body, plus bundled `scripts/`/`references/`/`assets/`). Unlike MCP,
 the on-disk format is **uniform** across agents (there is no dialect to model);
@@ -193,8 +189,6 @@ guessed.
 | **firebase** | `.idx/airules.md` | ✓ `.idx/mcp.json` (project) | ✗ publishes skills for other agents |
 | **antigravity** | `AGENTS.md` | ✓ `~/.gemini/config/mcp_config.json` (remote key `serverUrl`; the shared IDE+CLI path is codelab-sourced — older installs read `~/.gemini/antigravity-cli/mcp_config.json`, where this write is a no-op; re-verify when Antigravity's docs firm up. Lives inside `~/.gemini/`, the deep Gemini adapter's directory, but a different file — no collision) | ✓ `.agents/skills/` (project; global path disputed, omitted) |
 | **augmentcode** | `.augment/rules/` (+ user) | ✗ IDE app-storage | ✓ `.agents/skills/` (+ user) |
-| **copilot** | `.github/copilot-instructions.md` | ✓ `.vscode/mcp.json` (`servers` key, `type`) | ✓ `.github/skills/` · `~/.copilot/skills/` |
-| **copilot-cli** | `AGENTS.md` | ✓ `~/.copilot/mcp-config.json` (`type`, stdio="local") | ✓ `.agents/skills/` (+ user) |
 | **crush** | `AGENTS.md` | ✓ crush.json `mcp` key (+ user) | ✓ `.agents/skills/` · `~/.config/crush/skills/` |
 | **factory** | `AGENTS.md` · `~/.factory/AGENTS.md` | ✓ `.factory/mcp.json` · `~/.factory/mcp.json` (`type`) | ✓ `.agents/skills/` (+ user) |
 | **pi** | `AGENTS.md` · `~/.pi/agent/AGENTS.md` | ✓ `~/.pi/agent/mcp.json` | ✓ `.agents/skills/` (+ user) |

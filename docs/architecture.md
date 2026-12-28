@@ -451,7 +451,7 @@ dropping the URL out of the model entirely. The rendering adapter is the only
 thing that knows which bytes it wrote, so the inverse belongs to it.
 
 An **optional interface** rather than a method on `Adapter` (which would force
-all 32 adapters, `noop` and Continue included, to implement a contract they
+all 31 adapters, `noop` and Continue included, to implement a contract they
 cannot honor) or a registry-side `name → func` table (which is exactly the
 hand-maintained allowlist this interface exists to delete). The name follows
 the `PluginIngester` precedent: it says what the implementor *does*.
@@ -1642,7 +1642,7 @@ flowchart TD
     CLI["internal/cli — cobra command tree"]
     REN["internal/render — apply pipeline"]
     CAP["internal/capture — dest▶source funnel"]
-    AD["internal/adapter (+ 10 deep adapters, generic breadth tier, noop)"]
+    AD["internal/adapter (+ 11 deep adapters, generic breadth tier, noop)"]
     SRC["internal/source — canonical model + loaders/writers"]
     SEC["internal/secrets — resolve / re-reference / mask"]
     MKT["internal/marketplace — fetch + project plugins"]

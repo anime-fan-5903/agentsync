@@ -6,7 +6,7 @@ hero:
   title: <span class="as-wordmark">agentsync</span>
   tagline: Define your MCP servers, memory, skills, and plugins once. Run <code>agentsync apply</code>. They land — correctly translated — in every AI coding agent on your machine.
   # Decorative fan-out visual (styled in src/styles/custom.css): the canonical source
-  # applying out to the ten deep adapters + the 22-agent breadth tier (32 total —
+  # applying out to the eleven deep adapters + the 20-agent breadth tier (31 total —
   # keep the chip list in sync with the capability matrix).
   image:
     html: |-
@@ -34,7 +34,7 @@ hero:
       <span>Windsurf</span>
       <span>Roo Code</span>
       <span>Cline</span>
-      <span class="as-more">+ 22 more</span>
+      <span class="as-more">+ 20 more</span>
       </div>
       </div>
   actions:
@@ -149,17 +149,18 @@ That `github` MCP server now lives in **both** `~/.claude.json` and
 | **Roo Code** | ✓ adapter | MCP (`.roo/mcp.json`, project scope), memory (`.roo/rules/`) + slash commands (◐, `.roo/commands/`) at both scopes. No skills/subagents/hooks/LSP concept. |
 | **Cline** | ✓ adapter | MCP (`~/.cline/mcp.json` CLI, user scope), memory (◐, `.clinerules/`) + slash commands (◐, `.clinerules/workflows/`) at project scope. No skills/subagents/hooks/LSP concept. |
 | **Grok Build** | ✓ adapter | MCP (◐, TOML), instructions, complete skills, commands (◐), and command hooks (◐) at user and project scopes. [Supported paths and limits](https://github.com/spxrogers/agentsync/blob/main/docs/grok.md). Subagent/LSP projection and plugin import deferred. |
+| **GitHub Copilot** | ✓ adapter | Native user MCP and instructions, with compatibility for the existing editor project projection. Shared workspace MCP is not managed. |
 
-Plus a **breadth tier** of 22 more agents via one data-driven generic adapter
+Plus a **breadth tier** of 20 more agents via one data-driven generic adapter
 (memory for all, MCP where the agent reads a JSON server-map, Agent Skills
 where the agent natively scans a `SKILL.md` directory, and command hooks for
 Factory only): amp, goose, qwen,
 warp, jules, junie, openhands, amazonq, zed, kilocode, kiro, trae, jetbrains,
-firebase, antigravity, augmentcode, copilot, copilot-cli, crush, factory, pi,
+firebase, antigravity, augmentcode, crush, factory, pi,
 mistral. See the [capability matrix → Breadth tier](/reference/capability-matrix/#breadth-tier).
 
 <Aside type="caution" title="Status: beta">
-	v1.0 ships 32 agents — ten deep adapters (Claude, OpenCode, Codex, Cursor, Gemini, Continue, Windsurf, Roo, Cline, Grok Build) plus a 22-agent breadth tier — end-to-end. The tool is
+	v1.0 ships 31 agents — eleven deep adapters (Claude, OpenCode, Codex, Cursor, Gemini, Continue, Windsurf, Roo, Cline, Grok Build, GitHub Copilot) plus a 20-agent breadth tier — end-to-end. The tool is
 	functional and tested under `just test-release`; a few documented trade-offs
 	are still being finalized. Found a rough edge?
 	[Open an issue](https://github.com/spxrogers/agentsync/issues).

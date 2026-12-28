@@ -129,30 +129,6 @@ func Specs() []Spec {
 			Memory: FileTarget{Project: ".idx/airules.md"},
 			MCP:    MCPTarget{Project: ".idx/mcp.json"},
 		},
-		// GitHub Copilot (VS Code) — `.github/copilot-instructions.md`; MCP
-		// `.vscode/mcp.json` under `servers` with explicit `type`.
-		//
-		// NOT auto-detectable (no DetectBin, no DetectDir): Copilot is a VS Code
-		// extension with no stable user-home install marker — its config lives in
-		// per-project `.github/`/`.vscode/` and its extension state in VS Code's
-		// OS-specific storage, so any user-home stat would be a false positive.
-		// Detection is informational only (doctor's per-agent line); coverage still
-		// applies whenever the user enables copilot explicitly. See
-		// docs/capability-matrix.md → "Breadth tier / detection".
-		{
-			Name:   "copilot",
-			Memory: FileTarget{Project: ".github/copilot-instructions.md"},
-			MCP:    MCPTarget{Project: ".vscode/mcp.json", RootKey: "servers", TransportKey: "type"},
-			Skills: FileTarget{User: ".copilot/skills", Project: ".github/skills"},
-		},
-		// GitHub Copilot CLI — AGENTS.md; MCP `~/.copilot/mcp-config.json` with
-		// explicit `type` whose stdio value is "local".
-		{
-			Name: "copilot-cli", DetectBin: "copilot", DetectDir: ".copilot",
-			Memory: FileTarget{Project: "AGENTS.md"},
-			MCP:    MCPTarget{User: ".copilot/mcp-config.json", TransportKey: "type", StdioValue: "local"},
-			Skills: FileTarget{User: ".agents/skills", Project: ".agents/skills"},
-		},
 		// Crush (Charm) — AGENTS.md (default context); MCP in crush.json under the
 		// `mcp` key with explicit `type`.
 		{

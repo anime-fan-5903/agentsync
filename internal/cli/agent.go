@@ -26,7 +26,7 @@ import (
 // breadth-tier generic specs). The full valid-agent set is these plus every
 // generic.Specs() entry — see allAgentNames.
 var deepAdapterNames = []string{
-	"claude", "opencode", "codex", "cursor", "gemini", "continue", "windsurf", "roo", "cline", "grok",
+	"claude", "opencode", "codex", "cursor", "gemini", "continue", "windsurf", "roo", "cline", "grok", "copilot",
 }
 
 // deepAgentBinaries maps a deep adapter to the executable agentsync looks for on
@@ -43,6 +43,7 @@ var deepAgentBinaries = map[string]string{
 	"roo":      "roo",
 	"cline":    "cline",
 	"grok":     "grok",
+	"copilot":  "copilot",
 }
 
 // allAgentNames returns every valid agent name — deep adapters plus breadth-tier
@@ -218,7 +219,22 @@ func readAgentsyncTOMLAt(home string, sc adapter.Scope) (string, []byte, map[str
 	if cfg.Agents == nil {
 		cfg.Agents = map[string]map[string]any{}
 	}
+	if legacy, ok := cfg.Agents["copilot-cli"]; ok {
+		if current, exists := cfg.Agents["copilot"]; exists {
+			if enabledValue(current) != enabledValue(legacy) {
+				return p, raw, nil, fmt.Errorf("parse %s: copilot and copilot-cli disagree on enabled; keep one copilot entry", p)
+			}
+		} else {
+			cfg.Agents["copilot"] = legacy
+		}
+		delete(cfg.Agents, "copilot-cli")
+	}
 	return p, raw, cfg.Agents, nil
+}
+
+func enabledValue(entry map[string]any) bool {
+	v, _ := entry["enabled"].(bool)
+	return v
 }
 
 // buildAgentsSection returns a TOML [agents] block with inline table values,
@@ -318,7 +334,7 @@ func agentsTablesEqual(got, want map[string]map[string]any) bool {
 }
 
 func agentAddRun(cmd *cobra.Command, args []string) error {
-	name := args[0]
+	name := copilotAgentName(args[0])
 	if err := validateAgent(name); err != nil {
 		return err
 	}
@@ -368,7 +384,7 @@ func agentAddRun(cmd *cobra.Command, args []string) error {
 }
 
 func agentRemoveRun(cmd *cobra.Command, args []string) error {
-	name := args[0]
+	name := copilotAgentName(args[0])
 	home, sc, _, err := scopedSourceHome(cmd)
 	if err != nil {
 		return err
@@ -478,7 +494,7 @@ func agentRegisterHint(name string, sc adapter.Scope) string {
 }
 
 func agentEnableRun(cmd *cobra.Command, args []string) error {
-	name := args[0]
+	name := copilotAgentName(args[0])
 	home, sc, _, err := scopedSourceHome(cmd)
 	if err != nil {
 		return err
@@ -501,7 +517,7 @@ func agentEnableRun(cmd *cobra.Command, args []string) error {
 }
 
 func agentDisableRun(cmd *cobra.Command, args []string, purge bool) error {
-	name := args[0]
+	name := copilotAgentName(args[0])
 	cfgHome, sc, projectRoot, err := scopedSourceHome(cmd)
 	if err != nil {
 		return err
